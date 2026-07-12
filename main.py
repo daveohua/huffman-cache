@@ -7,20 +7,21 @@ def main():
     print("Hello from huffman-cache!")
     db = DB("db/datastore.db", "db/schema.sql")
     db.seed()
-    query_start = time.time()
-    value = db.query(1, cache)
-    query_end = time.time()
-    query_duration = query_end - query_start
+    value, duration = profile(lambda: db.query(1, cache))
     print(value)
-    print(f"It took {query_duration} seconds to complete this query")
+    print(f"It took {duration} seconds to complete this query")
     # with caching
     db.cache(1, cache)
-    query_start_2 = time.time()
-    value = db.query(1, cache)
-    query_end_2 = time.time()
-    query_duration_2 = query_end_2 - query_start_2
+    value, duration = profile(lambda: db.query(1, cache))
     print(value)
-    print(f"It took {query_duration_2} seconds to complete this query with caching")
+    print(f"It took {duration} seconds to complete this query with caching")
+
+def profile(func):
+    func_start = time.time()
+    return_value = func()
+    func_end = time.time()
+    duration = func_end - func_start
+    return (return_value, duration)
 
 class DB:
     def __init__(self, db_file, schema_file):
