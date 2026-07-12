@@ -20,7 +20,6 @@ def main():
     query_end_2 = time.time()
     query_duration_2 = query_end_2 - query_start_2
     print(value)
-    # TODO: query_duration_2 seems to be query_duration + however long it takes to query with caching
     print(f"It took {query_duration_2} seconds to complete this query with caching")
 
 class DB:
